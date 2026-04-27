@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Poon Wan Ting 潘韻婷 - 數位簡歷 | LinkedIn 風格</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: white;
+            font-family: 'Segoe UI', 'Noto Sans CJK TC', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', sans-serif;
+            line-height: 1.5;
+            color: #1e2a3e;
+            padding: 2rem 1rem;
+        }
+
+        .resume-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+        }
+
+        .profile-banner {
+            background-image: url('banner.jpg');
+            background-size: cover;
+            background-position: center center;
+            padding: 2rem 2rem 1.5rem 2rem;
+            color: white;
+        }
+
+        .profile-header {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            align-items: flex-end;
+        }
+
+        .profile-img-wrapper {
+            margin-bottom: -3rem;
+        }
+
+        .profile-img {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            object-fit: cover;
+            background-color: #e2e8f0;
+            border: 4px solid white;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .profile-img-placeholder {
+            background: #cbd5e1;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            color: #475569;
+        }
+
+        .profile-info {
+            flex: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .name {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .headline {
+            font-size: 1rem;
+            opacity: 0.9;
+            margin-bottom: 0.5rem;
+        }
+
+        .main-content {
+            padding: 2rem 2rem 2.5rem;
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #0a66c2;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 0.5rem;
+            margin: 1.8rem 0 1rem 0;
+        }
+
+        .section-title:first-of-type {
+            margin-top: 0;
+        }
+
+        .about-section {
+            background-color: #f8fafc;
+            padding: 1.2rem 1.5rem;
+            border-radius: 16px;
+            margin: 1rem 0 1rem 0;
+            border-left: 4px solid #0a66c2;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .skills-table-wrapper {
+            overflow-x: auto;
+            margin: 1rem 0;
+        }
+
+        .skills-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+            background-color: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .skills-table th,
+        .skills-table td {
+            border: 1px solid #e2e8f0;
+            padding: 0.75rem 1rem;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        .skills-table th {
+            background-color: #f1f5f9;
+            font-weight: 600;
+            color: #0a66c2;
+        }
+
+        .exp-item, .edu-item {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #e9edf2;
+        }
+
+        .exp-item:last-child, .edu-item:last-child {
+            border-bottom: none;
+        }
+
+        .exp-title, .edu-title {
+            font-weight: 700;
+            font-size: 1rem;
+            color: #1e2a3e;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin-bottom: 0.3rem;
+        }
+
+        .exp-company, .edu-school {
+            color: #0a66c2;
+        }
+
+        .exp-date, .edu-date {
+            font-weight: normal;
+            color: #6c7a8e;
+            font-size: 0.85rem;
+        }
+
+        .exp-desc {
+            margin-top: 0.4rem;
+            margin-left: 0.2rem;
+            font-size: 0.92rem;
+            color: #2d3e50;
+            padding-left: 0.5rem;
+        }
+
+        .exp-desc ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .exp-desc li {
+            margin-bottom: 0.3rem;
+            padding-left: 1.2rem;
+            position: relative;
+        }
+
+        .exp-desc li::before {
+            content: "•";
+            color: #0a66c2;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        .two-columns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin: 1rem 0;
+        }
+
+        .col {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .col h4 {
+            font-weight: 600;
+            color: #0a66c2;
+            margin-bottom: 0.75rem;
+            font-size: 1rem;
+        }
+
+        .activity-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .activity-list li {
+            margin-bottom: 0.5rem;
+            padding-left: 1.2rem;
+            position: relative;
+        }
+
+        .activity-list li::before {
+            content: "•";
+            color: #0a66c2;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        .sub-activity {
+            list-style: none;
+            margin-top: 0.3rem;
+            margin-left: 1.2rem;
+        }
+
+        .sub-activity li {
+            padding-left: 1.2rem;
+            font-size: 0.88rem;
+            color: #4a627a;
+        }
+
+        .sub-activity li::before {
+            content: "✨";
+            color: #c9a03d;
+            position: absolute;
+            left: 0;
+        }
+
+        .social-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin: 0.5rem 0;
+        }
+
+        .social-link {
+            color: #0a66c2;
+            font-weight: 500;
+        }
+
+        .course-list {
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+            color: #2d3e50;
+        }
+
+        .course-list strong {
+            color: #0a66c2;
+        }
+
+        @media (max-width: 700px) {
+            .profile-banner {
+                padding: 1.5rem;
+            }
+            .main-content {
+                padding: 1.5rem;
+            }
+            .name {
+                font-size: 1.4rem;
+            }
+            .section-title {
+                font-size: 1.2rem;
+            }
+            .profile-header {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="resume-container">
+    <div class="profile-banner">
+        <div class="profile-header">
+            <div class="profile-img-wrapper">
+                <div class="profile-img">
+                    <div class="profile-img-placeholder">
+                        <img class="profile-img" src="icon.jpg" alt="Poon Wan Ting">
+                    </div>
+                </div>
+            </div>
+            <div class="profile-info">
+                <div class="name">Poon Wan Ting 潘韻婷</div>
+                <div class="headline">金融系二年級 | 曾擔任何東宿舍外務副主席 | 熱愛拍攝與文化</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <!-- 個人簡介 -->
+        <div class="section-title">個人簡介</div>
+        <div class="about-section">
+            我是香港大學工商管理學士（金融）大學二年級的學生，主修金融，並完成經濟雙學位課程。我具備扎實的金融專業知識、經濟分析能力以及豐富的實習經驗，掌握了市場分析、企業金融及風險評估的核心技能。
+        </div>
+
+        <!-- 技能描述 -->
+        <div class="section-title">技能描述</div>
+        <div class="skills-table-wrapper">
+            <table class="skills-table">
+                <thead>
+                    <tr><th>技能類別</th><th>具體技能</th><th>使用工具／資格</th><th>熟練程度／詳情</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td style="white-space: nowrap;">簡報與視覺設計</td><td>簡報製作、海報設計、排版</td><td>Canva、PowerPoint</td><td>熟練</td></tr>
+                    <tr><td style="white-space: nowrap;">影片剪輯</td><td>剪接、字幕、基礎特效</td><td>剪映</td><td>中等</td></tr>
+                    <tr><td style="white-space: nowrap;">文書與數據處理</td><td>報表製作、資料整理、文件排版</td><td>Excel、Word</td><td>熟練</td></tr>
+                    <tr><td style="white-space: nowrap;">AI輔助內容生成</td><td>文案輔助、資料整理、大綱建構</td><td>DeepSeek、豆包、ChatGPT、Gemini</td><td>熟練</td></tr>
+                    <tr><td style="white-space: nowrap;">數位學習與協作平台</td><td>課程管理、文件協作、視訊會議</td><td>Moodle、Google Workspace、Zoom</td><td>熟練</td></tr>
+                    <tr><td style="white-space: nowrap;">語言能力</td><td>粵語、普通話、英語</td><td>口語溝通、書寫、閱讀</td><td>廣東話：母語<br>普通話：流利<br>英語：流利（IELTS 7分）</td></tr>
+                    <tr><td style="white-space: nowrap;">資格證照</td><td>保險中介人資格考試 卷 I – 保險原理及實務</td><td>香港保險業監管局</td><td>2026年取得</td></tr>
+                    <tr><td style="white-space: nowrap;">資格證照</td><td>保險中介人資格考試 卷 III – 長期保險</td><td>香港保險業監管局</td><td>2026年取得</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- 工作經驗 -->
+        <div class="section-title">工作經驗</div>
+        <div class="exp-item">
+            <div class="exp-title"><span class="exp-company">中國人壽|海外|</span><span class="exp-date">2026年4月至今（在職）</span></div>
+            <div class="exp-desc"><ul><li>了解保險產品結構及公司運作。</li><li>參與內部培訓及產品演講，累積金融機構實務經驗。</li></ul></div>
+        </div>
+        <div class="exp-item">
+            <div class="exp-title"><span class="exp-company">魔法搜尋有限公司（借調至迪奧遠東有限公司）</span><span class="exp-date">2024年7月至8月（實習）</span></div>
+            <div class="exp-desc"><ul><li>協助進行市場調查，收集並整理市場趨勢數據及競爭對手資訊。</li><li>使用 Excel 分析數據，並以 PowerPoint 製作簡報，向主管匯報研究結果。</li></ul></div>
+        </div>
+        <div class="exp-item">
+            <div class="exp-title"><span class="exp-company">興業銀行股份有限公司佛山分行</span><span class="exp-date">2025年8月11日至8月29日（實習）</span></div>
+            <div class="exp-desc"><ul><li>了解銀行前後台運作，協助審核貸款申請、交易記錄及銀行對帳單等文件。</li><li>了解銀行各類產品，協助根據客戶需求確定合適的理財產品。</li></ul></div>
+        </div>
+
+        <!-- 教育背景 -->
+        <div class="section-title">教育背景</div>
+        <div class="edu-item">
+            <div class="exp-title"><span class="edu-school">香港大學</span><span class="edu-date">2024年至2028年</span></div>
+            <div>工商管理學士（金融）二年級</div>
+            <div class="course-list"><strong>相關課程：</strong>中級總體經濟學、高級企業金融、衍生證券、導論宏觀經濟學</div>
+        </div>
+        <div class="edu-item">
+            <div class="exp-title"><span class="edu-school">保良局顏寶鈴書院</span><span class="edu-date">2018年至2024年</span></div>
+            <div class="exp-desc">
+                <ul>
+                    <li>第70屆香港學校朗誦節優良獎</li>
+                    <li>中文、財務與會計、延伸數學三科全級第一</li>
+                    <li>曾任圖書館館長、風紀隊長、活動大使、班長、科長</li>
+                    <li>代表學校參加新加坡交流團</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 課外活動與服務 -->
+        <div class="section-title">課外活動與服務</div>
+        <div class="two-columns">
+            <div class="col">
+                <h4>📌 課外活動及愛好</h4>
+                <ul class="activity-list">
+                    <li>香港大學攝影社 – 會員</li>
+                    <li>香港大學投資社 – 會員</li>
+                    <li>曾擔任何東宿舍 – 外務副主席（2025年至2026年）
+                        <ul class="sub-activity"><li>主辦「何瑪營」—— 邀請中學生到香港大學參加宿營活動，體驗大學生活，負責活動統籌及對外聯絡。</li></ul>
+                    </li>
+                    <li>香港大學 GEBS × HKU Engineering Case Challenge 2026 – 參賽者（2026年2月）<br><span style="font-size:0.85rem; color:#4a627a;">跨學科個案比賽，與工程學院學生組隊，按要求撰寫書面提案，學習從商業與工程雙角度分析問題</span></li>
+                    <li>愛好：閱讀、拍攝、羽毛球（中學羽毛球隊成員）</li>
+                </ul>
+            </div>
+            <div class="col">
+                <h4>🤝 義工與社區服務</h4>
+                <ul class="activity-list">
+                    <li><strong>斯里蘭卡義教</strong>（2025年6月）– 教授當地小學生簡單英文，跨文化教學與溝通。</li>
+                    <li><strong>音樂兒童基金會 – 義工</strong>（2023年8月）– 協助音樂推廣活動，服務基層兒童。</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 社交媒體鏈接 -->
+        <div class="section-title">社交媒體鏈接</div>
+        <div class="social-links">
+            <a href="https://www.instagram.com/wendy_.wt/" target="_blank" class="social-link">📷 Instagram: wendy_.wt</a>
+            <a href="https://xhslink.com/m/AjWn33tQD6N" target="_blank" class="social-link">📕 小紅書: wendy</a>
+        </div>
+
+        <!-- 其他數位媒體科技素養 -->
+        <div class="section-title">其他數位媒體科技素養</div>
+        <ul class="activity-list" style="margin-bottom: 1rem;">
+            <li>具備 AI 工具輔助內容生成能力（DeepSeek、豆包、ChatGPT、Gemini）</li>
+            <li>熟悉 Moodle、Google Workspace、Zoom 等數位協作平台</li>
+            <li>曾拍攝及剪輯簡單短片（攝影社及個人興趣）</li>
+        </ul>
+    </div>
+</div>
+</body>
+</html>

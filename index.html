@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>潘韻婷｜凝視日常</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Noto Serif SC', serif;
+            background-color: #FDF8F0;
+            color: #1A1A1A;
+            line-height: 1.7;
+        }
+
+        /* 導航列 */
+        .navbar {
+            background-color: rgba(26, 26, 26, 0.92) !important;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(201, 160, 61, 0.3);
+            padding: 0.8rem 0;
+        }
+        .navbar-brand { font-size: 0rem; }
+        .nav-link { 
+            color: #FDF8F0 !important; 
+            font-size: 0.95rem; 
+            margin: 0 12px; 
+            transition: 0.3s; 
+            letter-spacing: 1px;
+            position: relative;
+        }
+        .nav-link:hover { color: #C9A03D !important; }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 1.5px;
+            background: #C9A03D;
+            transition: 0.3s;
+        }
+        .nav-link:hover::after { width: 60%; }
+
+        /* 首頁 - 有質感的形象頁 */
+        .hero {
+            background: linear-gradient(135deg, rgba(120, 40, 35, 0.88) 0%, rgba(20, 20, 25, 0.96) 100%),
+                        url('https://www.transparenttextures.com/patterns/asian-paper.png');
+            background-size: cover;
+            background-blend-mode: overlay;
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;  /* 確保圖片不超出 */
+        }
+
+.hero {
+    background: linear-gradient(135deg, rgba(120, 40, 35, 0.88) 0%, rgba(20, 20, 25, 0.96) 100%),
+                url('https://www.transparenttextures.com/patterns/asian-paper.png');
+    background-size: cover;
+    background-blend-mode: overlay;
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+    .hero-container {
+        width: 100%;
+        min-height: 85vh;
+        display: grid;
+        grid-template-columns: 28% 44% 28%;
+        align-items: center;
+        padding: 0 2rem;
+        position: relative;
+        z-index: 2;
+    }
+
+    .hero-image-left {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .hero-text-center {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: white;
+        padding: 2rem 1.5rem;
+    }
+
+    .hero-right-space {
+        width: 100%;
+        height: 100%;
+    }
+
+        .hero::before { content: "❀"; font-size: 150px; position: absolute; bottom: 15px; left: 20px; opacity: 0.06; font-family: serif; pointer-events: none; }
+        .hero::after { content: "❀"; font-size: 110px; position: absolute; top: 25px; right: 30px; opacity: 0.05; font-family: serif; pointer-events: none; }
+
+        .hero-title {
+            font-family: "Noto Serif TC", "PMingLiU", serif;
+            font-size: 2.5rem;
+            font-weight: 600;
+            letter-spacing: 4px;
+            margin-bottom: 1.2rem;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            line-height: 1.35;
+            text-align: center;
+        }
+
+        .hero-university {
+            font-family: "Noto Serif TC", "PMingLiU", serif;
+            font-size: 1rem;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+            opacity: 0.85;
+            text-align: center;
+        }
+
+        .hero-line {
+            font-family: "STKaiti", "KaiTi", "BiauKai", "DFKai-SB", serif;
+            font-size: 1.35rem;
+            letter-spacing: 4px;
+            margin-bottom: 0.9rem;
+            opacity: 0.95;
+            text-align: center;
+        }
+
+        .hero-description {
+            font-family: "Noto Serif TC", "PMingLiU", serif;
+            font-size: 0.98rem;
+            max-width: 420px;
+            margin: 0 auto;
+            opacity: 0.78;
+            line-height: 1.8;
+            text-align: center;
+        }
+
+        /* 手機版響應式 */
+        @media (max-width: 768px) {
+            .hero {
+                min-height: auto;
+                padding: 5rem 0 3rem;
+            }
+
+            .hero-container {
+                grid-template-columns: 1fr;
+                min-height: auto;
+                padding: 0 1.2rem;
+                gap: 1.5rem;
+            }
+
+            .hero-image-left {
+                order: 1;
+            }
+
+            .hero-text-center {
+                order: 2;
+                padding: 0.5rem 0;
+            }
+
+            .hero-right-space {
+                display: none;
+            }
+
+            .profile-img-hero {
+                width: 60%;
+                max-width: 180px;
+            }
+
+            .hero-title {
+                font-size: 1.6rem;
+            }
+
+            .hero-university,
+            .hero-line,
+            .hero-description {
+                font-size: 0.9rem;
+            }
+        }
+
+        .profile-img-hero {
+            width: 90%;
+            max-width: 320px;
+            aspect-ratio: 3 / 4;
+            height: auto;
+            object-fit: cover;
+            border-radius: 14px;
+            border: 2px solid rgba(201,160,61,0.5);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+            display: block;
+        }
+
+        .hero-seal {
+            font-size: 0.85rem;
+            color: #C9A03D;
+            border: 1px solid rgba(201,160,61,0.6);
+            border-radius: 999px;
+            padding: 0.4rem 1rem;
+            display: inline-block;
+            margin-top: 1.6rem;
+            background: rgba(0,0,0,0.2);
+            letter-spacing: 2px;
+        }
+
+        /* 中式分隔線 */
+        .chinese-divider { text-align: center; margin: 2.5rem 0; color: #8B2C2D; opacity: 0.4; font-size: 1rem; letter-spacing: 4px; }
+
+        /* 區塊標題 */
+        .section-title {
+            font-size: 1.8rem;
+            color: #8B2C2D;
+            text-align: center;
+            margin-bottom: 2rem;
+            display: inline-block;
+            left: 50%;
+            position: relative;
+            transform: translateX(-50%);
+            font-weight: 400;
+            letter-spacing: 3px;
+        }
+        .section-title:before { content: "●"; font-size: 0.7rem; color: #C9A03D; margin-right: 12px; vertical-align: middle; }
+        .section-title:after { content: "●"; font-size: 0.7rem; color: #C9A03D; margin-left: 12px; vertical-align: middle; }
+        .showcase-subtitle {
+            font-size: 1.5rem;
+            color: #8B2C2D;
+            text-align: center;
+            margin: 2rem 0 1.5rem 0;
+            font-weight: 400;
+            letter-spacing: 2px;
+        }
+
+        /* 照片散文 - 精美卡片 */
+        .photo-item {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.06);
+            transition: all 0.35s ease;
+            background: white;
+        }
+        .photo-item img { width: 100%; height: auto; display: block; transition: transform 0.4s; }
+        .photo-item:hover { transform: translateY(-5px); box-shadow: 0 22px 38px rgba(0, 0, 0, 0.1); }
+        .photo-item:hover img { transform: scale(1.02); }
+        .photo-caption {
+            background: white;
+            padding: 1.8rem;
+            border-radius: 20px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.03);
+            height: 100%;
+            display: flex;
+            align-items: center;
+            border-left: 3px solid #C9A03D;
+        }
+        .photo-caption p { margin: 0; color: #2c2c2c; line-height: 1.8; font-size: 0.95rem; }
+        .photo-row { margin-bottom: 3rem; }
+        .two-photos-row { margin-bottom: 3rem; }
+
+        /* 按鈕樣式 */
+        .pdf-link-btn {
+            display: inline-block;
+            background: transparent;
+            border: 1.5px solid #C9A03D;
+            color: #8B2C2D;
+            padding: 0.6rem 1.8rem;
+            border-radius: 40px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            margin-top: 0.5rem;
+        }
+        .pdf-link-btn:hover {
+            background: #C9A03D;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* 數位簡歷樣式 */
+        .resume-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        .profile-banner {
+            background: url('banner.jpg') no-repeat center center/cover;
+            padding: 2rem 2rem 1.5rem 2rem;
+            color: black;
+        }
+        .profile-header { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: flex-end; }
+        .profile-img-wrapper { margin-bottom: -2rem; }
+        .profile-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid white;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+        .name { font-size: 1.8rem; font-weight: 700; margin-bottom: 0.25rem; }
+        .headline { font-size: 1rem; opacity: 0.9; }
+        .resume-main { padding: 2rem 2rem 2.5rem; }
+        .resume-section-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: black;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 0.5rem;
+            margin: 1.8rem 0 1rem 0;
+        }
+        .about-section {
+            background-color: #f8fafc;
+            padding: 1.2rem 1.5rem;
+            border-radius: 16px;
+            margin: 1rem 0;
+            border-left: 4px solid black;
+        }
+        .skills-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        .skills-table th, .skills-table td {
+            border: 1px solid #e2e8f0;
+            padding: 0.75rem 1rem;
+            text-align: left;
+        }
+        .skills-table th { background-color: #f1f5f9; font-weight: 600; color: black; }
+        .exp-item, .edu-item { margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid #e9edf2; }
+        .exp-item:last-child, .edu-item:last-child { border-bottom: none; }
+        .exp-title, .edu-title { font-weight: 700; display: flex; flex-wrap: wrap; justify-content: space-between; margin-bottom: 0.3rem; }
+        .exp-company, .edu-school { color: black; }
+        .exp-date, .edu-date { font-weight: normal; color: #6c7a8e; font-size: 0.85rem; }
+        .two-columns { display: flex; flex-wrap: wrap; gap: 2rem; margin: 1rem 0; }
+        .col { flex: 1; min-width: 200px; }
+        .col h4 { font-weight: 600; color: black; margin-bottom: 0.75rem; }
+        .activity-list { list-style: none; padding-left: 0; }
+        .activity-list li { margin-bottom: 0.5rem; padding-left: 1.2rem; position: relative; }
+        .activity-list li::before { content: "•"; color: black; position: absolute; left: 0; }
+        .social-links { display: flex; gap: 1.5rem; flex-wrap: wrap; margin: 0.5rem 0; }
+        .social-link { color: black; text-decoration: none; }
+        .social-link:hover { text-decoration: underline; }
+
+        .video-wrapper { background: #1A1A1A; border-radius: 24px; padding: 12px; box-shadow: 0 20px 35px rgba(0, 0, 0, 0.1); }
+        .ratio-16x9 { border-radius: 16px; overflow: hidden; }
+
+        footer {
+            background: #1A1A1A;
+            color: #FDF8F0;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+            border-top: 1px solid rgba(201,160,61,0.2);
+            font-weight: 300;
+            font-size: 0.85rem;
+        }
+        footer a { color: #C9A03D; text-decoration: none; margin: 0 8px; }
+        footer a:hover { color: #FDF8F0; }
+
+        @media (max-width: 768px) {
+            .hero-title { font-size: 1.6rem; }
+            .profile-img-hero { width: 200px; height: 400px; }
+            .hero-university, .hero-line, .hero-description { font-size: 0.85rem; }
+            .section-title { font-size: 1.4rem; }
+            .showcase-subtitle { font-size: 1.2rem; }
+            .photo-caption { padding: 1.2rem; }
+            .name { font-size: 1.4rem; }
+            .resume-main { padding: 1.5rem; }
+            .profile-header { flex-direction: column; align-items: center; text-align: center; }
+        }
+
+        .sub-activity li::before {
+            content: "✨";
+            color: #c9a03d;
+            position: absolute;
+            left: 0;
+        }
+        
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#"></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#home">首頁</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#cv">簡歷</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#showcase">作品</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 首頁 - 新版排版 -->
+    <div class="hero" id="home">
+        <div class="hero-container">
+            <div class="hero-image-left">
+                <img src="icon2.jpg" alt="潘韻婷" class="profile-img-hero" onerror="this.style.display='none'">
+            </div>
+
+            <div class="hero-text-center">
+                <div class="hero-title">歡迎來到潘韻婷的個人網站</div>
+                <div class="hero-university">香港大學 | 工商管理學士（金融）二年級</div>
+                <div class="hero-line">透過鏡頭，記錄我眼中的世界</div>
+                <div class="hero-description">這裡收藏著我的影像敘事、數位簡歷與創作。</div>
+                <span class="hero-seal">光影・敘事</span>
+            </div>
+
+            <div class="hero-right-space"></div>
+        </div>
+    </div>
+
+    <div class="container"><div class="chinese-divider">✧  ✧  ✧  ✧  ✧</div></div>
+
+    <!-- ===== 數位簡歷（評核三）===== -->
+    <div id="cv">
+        <div class="resume-container">
+            <div class="profile-banner">
+                <div class="profile-header">
+                    <div class="profile-img-wrapper">
+                        <div class="profile-img">
+                            <img src="icon.jpg" alt="Poon Wan Ting" style="width:100%; height:100%; object-fit:cover; border-radius:50%;">
+                        </div>
+                    </div>
+                    <div class="profile-info">
+                        <div class="name">Poon Wan Ting 潘韻婷</div>
+                        <div class="headline">金融系二年級 | 曾擔任何東宿舍外務副主席 | 熱愛拍攝與文化</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="main-content">
+                <div class="section-title">個人簡介</div>
+                <div class="about-section">
+                    我是香港大學工商管理學士（金融）大學二年級的學生，主修金融，並完成經濟雙學位課程。我具備扎實的金融專業知識、經濟分析能力以及豐富的實習經驗，掌握了市場分析、企業金融及風險評估的核心技能。
+                </div>
+
+                <div class="section-title">技能描述</div>
+                <div class="skills-table-wrapper">
+                    <table class="skills-table">
+                        <thead><tr><th>技能類別</th><th>具體技能</th><th>使用工具／資格</th><th>熟練程度／詳情</th></td></thead>
+                        <tbody>
+                            <tr><td style="white-space: nowrap;">簡報與視覺設計</td><td>簡報製作、海報設計、排版</td><td>Canva、PowerPoint</td><td>熟練</td></tr>
+                            <tr><td style="white-space: nowrap;">影片剪輯</td><td>剪接、字幕、基礎特效</td><td>剪映</td><td>中等</td></tr>
+                            <tr><td style="white-space: nowrap;">文書與數據處理</td><td>報表製作、資料整理、文件排版</td><td>Excel、Word</td><td>熟練</td></tr>
+                            <tr><td style="white-space: nowrap;">AI輔助內容生成</td><td>文案輔助、資料整理、大綱建構</td><td>DeepSeek、豆包、ChatGPT、Gemini</td><td>熟練</td></tr>
+                            <tr><td style="white-space: nowrap;">數位學習與協作平台</td><td>課程管理、文件協作、視訊會議</td><td>Moodle、Google Workspace、Zoom</td><td>熟練</td></tr>
+                            <tr><td style="white-space: nowrap;">語言能力</td><td>粵語、普通話、英語</td><td>口語溝通、書寫、閱讀</td><td>廣東話：母語<br>普通話：流利<br>英語：流利（IELTS 7分）</td></tr>
+                            <tr><td style="white-space: nowrap;">資格證照</td><td>保險中介人資格考試 卷 I – 保險原理及實務</td><td>香港保險業監管局</td><td>2026年取得</td></tr>
+                            <tr><td style="white-space: nowrap;">資格證照</td><td>保險中介人資格考試 卷 III – 長期保險</td><td>香港保險業監管局</td><td>2026年取得</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="section-title">工作經驗</div>
+                <div class="exp-item"><div class="exp-title"><span class="exp-company">中國人壽|海外|</span><span class="exp-date">2026年4月至今（在職）</span></div><div class="exp-desc"><ul><li>了解保險產品結構及公司運作。</li><li>參與內部培訓及產品演講，累積金融機構實務經驗。</li></ul></div></div>
+                <div class="exp-item"><div class="exp-title"><span class="exp-company">魔法搜尋有限公司（借調至迪奧遠東有限公司）</span><span class="exp-date">2024年7月至8月（實習）</span></div><div class="exp-desc"><ul><li>協助進行市場調查，收集並整理市場趨勢數據及競爭對手資訊。</li><li>使用 Excel 分析數據，並以 PowerPoint 製作簡報，向主管匯報研究結果。</li></ul></div></div>
+                <div class="exp-item"><div class="exp-title"><span class="exp-company">興業銀行股份有限公司佛山分行</span><span class="exp-date">2025年8月11日至8月29日（實習）</span></div><div class="exp-desc"><ul><li>了解銀行前後台運作，協助審核貸款申請、交易記錄及銀行對帳單等文件。</li><li>了解銀行各類產品，協助根據客戶需求確定合適的理財產品。</li></ul></div></div>
+
+                <div class="section-title">教育背景</div>
+                <div class="edu-item"><div class="exp-title"><span class="edu-school">香港大學</span><span class="edu-date">2024年至2028年</span></div><div>工商管理學士（金融）二年級</div><div class="course-list">相關課程：</strong>中級總體經濟學、高級企業金融、衍生證券、導論宏觀經濟學</div></div>
+                <div class="edu-item"><div class="exp-title"><span class="edu-school">保良局顏寶鈴書院</span><span class="edu-date">2018年至2024年</span></div><div class="exp-desc"><ul><li>第70屆香港學校朗誦節優良獎</li><li>中文、財務與會計、延伸數學三科全級第一</li><li>曾任圖書館館長、風紀隊長、活動大使、班長、科長</li><li>代表學校參加新加坡交流團</li></ul></div></div>
+
+                <div class="section-title">課外活動與服務</div>
+                <div class="two-columns">
+                    <div class="col"><h4>📌 課外活動及愛好</h4><ul class="activity-list"><li>香港大學攝影社 – 會員</li><li>香港大學投資社 – 會員</li><li>曾擔任何東宿舍 – 外務副主席（2025年至2026年）<ul class="sub-activity"><li>主辦「何瑪營」—— 邀請中學生到香港大學參加宿營活動，體驗大學生活，負責活動統籌及對外聯絡。</li></ul></li><li>香港大學 GEBS × HKU Engineering Case Challenge 2026 – 參賽者（2026年2月）<br><span style="font-size:0.85rem; color:#4a627a;">跨學科個案比賽，與工程學院學生組隊，按要求撰寫書面提案，學習從商業與工程雙角度分析問題</span></li><li>愛好：閱讀、拍攝、羽毛球（中學羽毛球隊成員）</li></ul></div>
+                    <div class="col"><h4>🤝 義工與社區服務</h4><ul class="activity-list"><li>斯里蘭卡義教</strong>（2025年6月）– 教授當地小學生簡單英文，跨文化教學與溝通。</li><li>音樂兒童基金會 – 義工</strong>（2023年8月）– 協助音樂推廣活動，服務基層兒童。</li></ul></div>
+                </div>
+
+                <div class="section-title">社交媒體鏈接</div>
+                <div class="social-links"><a href="https://www.instagram.com/wendy_.wt/" target="_blank" class="social-link">📷 Instagram: wendy_.wt</a> <a href="https://xhslink.com/m/AjWn33tQD6N" target="_blank" class="social-link">📕 小紅書: wendy</a></div>
+
+                <div class="section-title">其他數位媒體科技素養</div>
+                <ul class="activity-list" style="margin-bottom: 1rem;"><li>具備 AI 工具輔助內容生成能力（DeepSeek、豆包、ChatGPT、Gemini）</li><li>熟悉 Moodle、Google Workspace、Zoom 等數位協作平台</li><li>曾拍攝及剪輯簡單短片（攝影社及個人興趣）</li></ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="container"><div class="chinese-divider">❁  ❁  ❁  ❁  ❁</div></div>
+
+    <!-- ===== 個人作品 ===== -->
+    <div id="showcase">
+        <div class="container"><h2 class="section-title">作品</h2></div>
+
+        <div class="container">
+            <h3 class="showcase-subtitle">📷 苦盡甘來・涼茶舖的方寸煙火</h3>
+
+            <!-- 段落一：一段文字 + 兩張圖片 -->
+            <div class="two-photos-row">
+                <div class="row mb-4"><div class="col-md-12"><div class="photo-caption"><p>香港的節奏是公認的快板，而涼茶舖是其中一段固執的慢拍。它不像咖啡館追求時尚與效率，它像一位沉靜的長者守在街角，為都市人提供一處喘息的驛站。這裡蘊藏着一套根植於嶺南水土、關乎身體與自然平衡的古老智慧。</p></div></div></div>
+                <div class="row"><div class="col-md-6"><div class="photo-item"><img src="photo1.jpg" alt="永生堂涼茶舖"></div></div><div class="col-md-6"><div class="photo-item"><img src="photo2.jpg" alt="老字號恭和堂"></div></div></div>
+            </div>
+
+            <!-- 段落二：左圖右文 -->
+            <div class="photo-row"><div class="row align-items-stretch"><div class="col-md-6"><div class="photo-item"><img src="photo3.jpg" alt="走進涼茶舖"></div></div><div class="col-md-6"><div class="photo-caption"><p style="color:#8B2C2D;">走進涼茶舖，一股草本氣息撲面而來——甘、苦、清、冽。這氣味的源頭，是那尊紫銅大壺和那一碗碗的涼茶。涼茶,它不專注於消滅病灶，而是調和身體的「氣」與環境的「濕熱」，是一種追求動態的平衡（張展鴻、田穎儀，2024）。這便是中國「天人相應」的哲學與「藥食同源」的智慧。</p></div></div></div></div>
+
+            <!-- 段落三：右圖左文 -->
+            <div class="photo-row"><div class="row align-items-stretch flex-md-row-reverse"><div class="col-md-6"><div class="photo-item"><img src="photo4.jpg" alt="牆上金字對聯"></div></div><div class="col-md-6"><div class="photo-caption"><p style="color:black;">牆上刻著兩行金字：「良藥貴在正統，草本不離典宗」。寥寥十二字，是對古老智慧的致敬。這是涼茶最根本的底線：藥，必須正統；草，必須循宗。</p></div></div></div></div>
+
+            <!-- 段落四：左圖右文 -->
+            <div class="photo-row"><div class="row align-items-stretch"><div class="col-md-6"><div class="photo-item"><img src="photo5.jpg" alt="紫銅大壺"></div></div><div class="col-md-6"><div class="photo-caption"><p style="color: #8B2C2D;">紫銅大壺靜立於地，壺底的腳座泛著經年月而氧化的青灰色光澤。壺身刻著三個字：煉藥爐。下方再綴一句：延年益壽</strong>。銅壺一側，圓形耳環垂挂著。環上懸著一枚獸首，銅色斑駁。壺後，一抹紅色身影正忙著為客人盛一碗甘苦。</p></div></div></div></div>
+
+            <!-- 段落五：右圖左文 -->
+            <div class="photo-row"><div class="row align-items-stretch flex-md-row-reverse"><div class="col-md-6"><div class="photo-item"><img src="photo6.jpg" alt="兩雙手"></div></div><div class="col-md-6"><div class="photo-caption"><p>兩雙手，圍著銅壺各自忙碌。壺前，一雙手伸向壺身下方的龍頭，那深褐色的茶潺潺落入纸杯中。壺身上方刻著兩個字：<strong>涼茶</strong>。工工整整，簡簡單單，却是這舖子存在的全部理由。壺後，一雙手握著塑膠水壺，將涼茶注入纸杯中。沒有多餘的動作，沒有片刻停頓。乾淨的藍色手套，是這老派涼茶舖裡帶有現代氣息的一抹顏色。</p></div></div></div></div>
+
+            <!-- 段落六：左圖右文 -->
+            <div class="photo-row"><div class="row align-items-stretch"><div class="col-md-6"><div class="photo-item"><img src="photo7.jpg" alt="青年看水牌"></div></div><div class="col-md-6"><div class="photo-caption"><p style="color: #8B2C2D;">櫃檯前，一對青年正低頭看著手上的水牌，在「感冒茶」、「廿四味」、「五花茶」之間躊躇不定。另一邊，店員正低頭為等候中的老伯倒上一杯溫熱。喝涼茶是一場身體的安靜儀式。底部的茶漬，像是身體滋養後的簽名。白襯衫的男人舉頭一飲而盡。仰起的脖頸，喉結的滾動，那是苦味流過、等待甘甜到來的瞬間。</p></div></div></div></div>
+
+            <!-- 段落七：右圖左文 -->
+            <div class="photo-row"><div class="row align-items-stretch flex-md-row-reverse"><div class="col-md-6"><div class="photo-item"><img src="photo8.jpg" alt="涼茶碗殘漬"></div></div><div class="col-md-6"><div class="photo-caption"><p>涼茶碗外還殘留著黑色漬跡，那是反覆熬煉所留下的印記。碗身上的紅色標誌，在白瓷與黑跡之間，那一點紅的溫潤，是這苦澀之物贈予人間的溫柔。</p></div></div></div></div>
+
+            <!-- 段落八：左圖右文 -->
+            <div class="photo-row"><div class="row align-items-stretch"><div class="col-md-6"><div class="photo-item"><img src="photo9.jpg" alt="灰色身影遞龜苓膏"></div></div><div class="col-md-6"><div class="photo-caption"><p style="color: #8B2C2D;"">瘦小的灰色身影站在台階上，一腳踏實，一腳微曲，從銅壺裡端出一碗龜苓膏遞給身旁的店員。她的手很穩，動作很輕。這一遞，遞出的不只是一碗龜苓膏，更是銅壺旁那日復一日不曾走樣的溫度與姿勢。</p></div></div></div></div>
+
+            <!-- 段落九：右圖左文（夜幕） -->
+            <div class="photo-row"><div class="row align-items-stretch flex-md-row-reverse"><div class="col-md-6"><div class="photo-item"><img src="photo10.jpg" alt="夜幕下的涼茶舖"></div></div><div class="col-md-6"><div class="photo-caption"><p>夜幕降臨，整條街道浸在一片暗藍色的暮靄裡。幾個人影靜靜站在路邊，等待著紅綠燈。他們模糊的輪廓就像是城市夜幕下最平常的一幀剪影。一位黑衣女士恰好經過。她不疾不徐，身影融入夜色深處。靜靜路過的她，卻是這老舖的暖光與街道的暗夜中最溫柔也最短暫的一道交界。</p></div></div></div></div>
+
+            <!-- 參考文獻 + PDF 連結按鈕 -->
+            <div class="mt-4 p-3" style="background: #f5efe6; border-radius: 16px; border-left: 3px solid #C9A03D;">
+                <p class="mb-2" style="font-size: 0.85rem;"><strong>參考文獻</strong> 張展鴻、田穎儀（2024）。《涼茶在民間》。香港：三聯書店。</p>
+                <div class="text-center mt-3">
+                    <a href="苦盡甘來_涼茶舖的方寸煙火.pdf" class="pdf-link-btn" target="_blank">
+                        <i class="bi bi-file-text"></i> 閱讀完整散文
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="container"><div class="chinese-divider">✧  ✧  ✧  ✧  ✧</div></div>
+
+        <!-- 微電影 -->
+        <div class="container">
+            <h3 class="showcase-subtitle">🎬 微電影・影像傳承</h3>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+
+                    <div class="video-wrapper">
+                        <div class="ratio ratio-16x9">
+                            <iframe src="https://www.youtube.com/embed/SmNOsNuLGrs" title="微電影作品" allowfullscreen></iframe>
+                        </div>
+                    </div>
+                    <p class="text-center mt-3" style="color:rgb(163, 84, 84); font-size:0.9rem;"><strong></strong>涼茶是嶺南人共同的記憶。從老字號健安堂的廿四味，到新式茶飲回春調茶，傳統涼茶舖一間一間減少，但涼茶並未消失——它只是換了一種方式，繼續存在<strong></strong>。
+
+                以前涼茶苦，如今回憶更苦。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 潘韻婷</p>
+            <p>Instagram: wendy_.wt | 小紅書: wendy</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html> 
